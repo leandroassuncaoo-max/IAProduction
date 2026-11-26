@@ -4,7 +4,7 @@ export const SITE = {
   // Número de WhatsApp no formato internacional, sem + ou espaços.
   whatsappNumber: '5547988695218',
   whatsappMessage: 'Olá! Vim pelo site da Takeia e quero uma proposta de vídeos com IA.',
-  email: 'contato@estudiotakeai.com.br',
+  email: 'contato@estudiotakeia.com.br',
 };
 
 export const whatsappLink = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(

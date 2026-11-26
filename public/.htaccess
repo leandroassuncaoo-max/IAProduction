@@ -3,7 +3,7 @@
 
 Options -Indexes
 
-# Sempre HTTPS e sem www: http://, www. e https://www. viram https://estudiotakeai.com.br
+# Sempre HTTPS e sem www: http://, www. e https://www. viram https://estudiotakeia.com.br
 RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
