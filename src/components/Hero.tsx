@@ -174,8 +174,8 @@ function Viewfinder() {
         <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"
-          src="/videos/hero-avatar.mp4"
-          poster="/videos/hero-avatar.jpg"
+          src="/videos/hero-take-ia.mp4"
+          poster="/videos/hero-take-ia.jpg"
           muted
           loop
           playsInline
