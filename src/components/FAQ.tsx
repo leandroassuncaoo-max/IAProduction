@@ -19,7 +19,7 @@ export default function FAQ() {
                   Perguntas comuns antes do <span className="accent-serif">primeiro take.</span>
                 </>
               }
-              intro="Reunimos as perguntas mais frequentes para ajudar você a entender como funciona a produção de vídeos com IA na Takeia."
+              intro="O que mais nos perguntam antes de fechar o primeiro vídeo."
             />
           </div>
 

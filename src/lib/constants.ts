@@ -1,10 +1,10 @@
 export const SITE = {
   brand: 'Takeia',
-  slogan: 'Vídeos inteligentes para comunicar, treinar e vender.',
+  slogan: 'Vídeos com IA para comunicar, treinar e vender.',
   // Número de WhatsApp no formato internacional, sem + ou espaços.
   whatsappNumber: '5547988695218',
-  whatsappMessage:
-    'Olá! Vim pelo site da Takeia e gostaria de solicitar uma proposta para produção de vídeos com IA.',
+  whatsappMessage: 'Olá! Vim pelo site da Takeia e quero uma proposta de vídeos com IA.',
+  // Troque pelo e-mail no domínio da Takeia assim que ele existir.
   email: 'contato@nexoralab.ai',
 };
 
@@ -12,196 +12,305 @@ export const whatsappLink = `https://wa.me/${SITE.whatsappNumber}?text=${encodeU
   SITE.whatsappMessage
 )}`;
 
-export const whatsappProposalLink = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
-  'Olá! Gostaria de solicitar um diagnóstico e proposta personalizada da Takeia.'
-)}`;
+/** Link do WhatsApp com uma mensagem montada (usado pelo formulário quando não há banco). */
+export function whatsappWith(text: string) {
+  return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(text)}`;
+}
+
+/** Toda chamada principal do site leva para cá: o formulário e o WhatsApp ficam lado a lado. */
+export const CONTACT_ANCHOR = '#contato';
 
 export const NAV_LINKS = [
   { label: 'Início', href: '#inicio' },
-  { label: 'Soluções', href: '#solucoes' },
-  { label: 'Como funciona', href: '#como-funciona' },
-  { label: 'Portfólio', href: '#portfolio' },
-  { label: 'Planos', href: '#planos' },
-  { label: 'Sobre', href: '#sobre' },
+  { label: 'Formatos', href: '#formatos' },
+  { label: 'Trabalhos', href: '#trabalhos' },
+  { label: 'Bastidores', href: '#bastidores' },
+  { label: 'Quem dirige', href: '#equipe' },
+  { label: 'Contratar', href: '#contratar' },
   { label: 'Contato', href: '#contato' },
 ] as const;
 
+// Parceiros mostrados na faixa logo abaixo do topo. `logo` aponta para /public;
+// `height` equilibra o peso visual de cada marca (os arquivos têm respiros diferentes).
+export const PARTNERS = [
+  {
+    name: 'Marvee',
+    href: 'https://marvee.com.br/',
+    logo: ['/parceiros/marvee-simbolo.svg', '/parceiros/marvee-tipo.svg'],
+    height: 'h-8',
+  },
+  { name: 'Consolida', href: 'https://oconsolida.com/', logo: ['/parceiros/consolida.svg'], height: 'h-[18px]' },
+  { name: 'Emiteaí', href: 'https://emiteai.com.br/', logo: ['/parceiros/emiteai.svg'], height: 'h-6' },
+  { name: 'HubVinte01', href: 'https://www.instagram.com/hubvinte01/', logo: [], height: 'h-6' },
+] as const;
+
 export const SERVICES = [
+  { title: 'Redes sociais' },
+  { title: 'LinkedIn e posicionamento' },
+  { title: 'Treinamentos corporativos' },
+  { title: 'Institucional e campanhas' },
+  { title: 'Avatares e narração com IA' },
+  { title: 'Produção recorrente' },
+] as const;
+
+/** O mesmo roteiro em três formatos. Os vídeos ficam em /public/videos. */
+export const FORMAT_SCRIPT =
+  'Esta mensagem tem um roteiro só. Muda o formato, o canal e o jeito de falar, mas a ideia continua a mesma.';
+
+export const FORMAT_DEMOS = [
   {
-    icon: 'Instagram',
-    title: 'Redes Sociais',
-    description:
-      'Vídeos verticais para Instagram, TikTok, Facebook e YouTube Shorts — com legendas, ganchos e adaptação para cada canal.',
+    id: 'reels',
+    label: 'Reels e TikTok',
+    ratio: '9:16',
+    aspect: 'aspect-[9/16]',
+    width: 'w-[240px] sm:w-[280px]',
+    src: '/videos/demo-reels.mp4',
+    notes: [
+      ['Canal', 'Instagram, TikTok, Shorts'],
+      ['Ritmo', 'Rápido, gestos animados e legenda'],
+      ['Cenário', 'Café na hora dourada'],
+      ['Voz', 'Feminina, enérgica'],
+    ],
   },
   {
-    icon: 'Linkedin',
-    title: 'LinkedIn & Posicionamento',
-    description:
-      'Conteúdo profissional que fortalece a autoridade de especialistas, consultores e executivos no LinkedIn.',
+    id: 'linkedin',
+    label: 'LinkedIn',
+    ratio: '1:1',
+    aspect: 'aspect-square',
+    width: 'w-[300px] sm:w-[380px]',
+    src: '/videos/demo-linkedin.mp4',
+    notes: [
+      ['Canal', 'LinkedIn, site, e-mail'],
+      ['Ritmo', 'Calmo, tom de especialista'],
+      ['Cenário', 'Escritório ao entardecer'],
+      ['Voz', 'Masculina, articulada'],
+    ],
   },
   {
-    icon: 'GraduationCap',
-    title: 'Treinamentos Corporativos',
-    description:
-      'Onboarding, capacitação e comunicação interna recorrente com avatares de IA e narração consistente.',
+    id: 'treinamento',
+    label: 'Treinamento',
+    ratio: '16:9',
+    aspect: 'aspect-video',
+    width: 'w-full max-w-[560px]',
+    src: '/videos/demo-treinamento.mp4',
+    notes: [
+      ['Canal', 'Plataforma de cursos, TV, reunião'],
+      ['Ritmo', 'Didático, contando nos dedos'],
+      ['Cenário', 'Sala de treinamento'],
+      ['Voz', 'Masculina, grave'],
+    ],
+  },
+] as const;
+
+/** Demonstrações feitas pela Takeia. Cenas geradas com IA, sem banco de imagens. */
+export const WORKS = [
+  {
+    title: 'Abertura institucional',
+    category: 'Institucional',
+    goal: 'Abrir a apresentação de uma empresa com cara de cinema.',
+    specs: ['21:9', '5 s', 'Gerado a partir de texto'],
+    src: '/videos/estudio.mp4',
   },
   {
-    icon: 'Presentation',
-    title: 'Institucional & Campanhas',
-    description:
-      'Apresentações, lançamentos e campanhas com motion graphics e narrativa estratégica orientada a resultados.',
+    title: 'Lançamento de produto',
+    category: 'Campanha',
+    goal: 'Mostrar um produto sem estúdio, sem fotógrafo e sem câmera.',
+    specs: ['16:9', '5 s', 'Gerado a partir de texto'],
+    src: '/videos/lancamento.mp4',
   },
   {
-    icon: 'Bot',
-    title: 'Avatares & Narração com IA',
-    description:
-      'Avatares digitais realistas e vozes geradas por IA em português, com legendas automáticas e identidade visual.',
-  },
-  {
-    icon: 'Repeat',
-    title: 'Produção Recorrente',
-    description:
-      'Calendário de conteúdo contínuo com agilidade, qualidade e custo operacional menor do que produções tradicionais.',
+    title: 'Cena para Reels',
+    category: 'Redes sociais',
+    goal: 'Uma cena de bastidor para abrir um Reels, sem ninguém gravar.',
+    specs: ['9:16', '5 s', 'Gerado a partir de texto'],
+    src: '/videos/reels-cafe.mp4',
   },
 ] as const;
 
 export const STEPS = [
   {
     number: '01',
-    title: 'Diagnóstico & Estratégia',
+    title: 'Diagnóstico',
+    by: 'Gente',
     description:
-      'Entendemos seus objetivos, público e canais. Definimos formatos, tom e frequência ideais para o seu negócio.',
+      'Conversamos sobre o seu objetivo, o público e os canais. Daí saem o formato, o tom e a frequência dos vídeos.',
+    tools: [],
   },
   {
     number: '02',
-    title: 'Roteiro & Direção',
+    title: 'Roteiro',
+    by: 'Gente',
     description:
-      'Criamos roteiros estratégicos com ganchos, narrativa e chamadas para ação pensadas para converter.',
+      'Escrevemos o roteiro com gancho, história e chamada para ação. Você aprova antes de produzirmos qualquer coisa.',
+    tools: [],
   },
   {
     number: '03',
-    title: 'Produção com IA',
+    title: 'Produção',
+    by: 'IA + revisão',
     description:
-      'Geramos avatares, narração, legendas e motion graphics com IA — revisados por especialistas em cada etapa.',
+      'Geramos avatar, voz, cenas e legendas com IA. Alguém da equipe revisa cada etapa antes de seguir.',
+    tools: ['HeyGen', 'Google Veo', 'Runway', 'ElevenLabs'],
   },
   {
     number: '04',
-    title: 'Entrega & Adaptação',
+    title: 'Entrega e ajustes',
+    by: 'IA + revisão',
     description:
-      'Entregamos os vídeos nos formatos certos para cada canal, prontos para publicar, com ciclos ágeis de revisão.',
-  },
-] as const;
-
-export const PORTFOLIO_ITEMS = [
-  {
-    title: 'Lançamento de Produto',
-    category: 'Institucional',
-    description: 'Vídeo de lançamento com motion graphics e avatar institucional.',
-  },
-  {
-    title: 'Onboarding de Equipe',
-    category: 'Treinamento',
-    description: 'Série de onboarding com narração por IA e legendas em português.',
-  },
-  {
-    title: 'Conteúdo para LinkedIn',
-    category: 'Posicionamento',
-    description: 'Vídeos verticais de posicionamento profissional recorrente.',
-  },
-  {
-    title: 'Campanha de Instagram',
-    category: 'Redes Sociais',
-    description: 'Conjunto de Reels com ganchos e legendas automáticas.',
-  },
-  {
-    title: 'Comunicação Interna',
-    category: 'Corporativo',
-    description: 'Mensagens executivas com avatares digitais consistentes.',
-  },
-  {
-    title: 'YouTube Shorts',
-    category: 'Redes Sociais',
-    description: 'Série vertical de Shorts com adaptação de formato e narração.',
-  },
-] as const;
-
-export const PLANS = [
-  {
-    name: 'Start',
-    price: 'Sob consulta',
-    highlight: false,
-    description: 'Ideal para começar com conteúdo estratégico de IA.',
-    features: [
-      '1 vídeo piloto',
-      'Roteiro estratégico',
-      'Avatar de IA + narração',
-      'Legendas automáticas',
-      '1 formato de entrega',
-    ],
-    cta: 'Solicitar piloto',
-  },
-  {
-    name: 'Pro',
-    price: 'Sob consulta',
-    highlight: true,
-    description: 'Para empresas que precisam de conteúdo recorrente.',
-    features: [
-      'Pacote mensal de vídeos',
-      'Múltiplos formatos por canal',
-      'Avatares + motion graphics',
-      'Calendário de conteúdo',
-      'Revisões inclusas',
-      'Suporte estratégico',
-    ],
-    cta: 'Solicitar proposta',
-  },
-  {
-    name: 'Enterprise',
-    price: 'Sob consulta',
-    highlight: false,
-    description: 'Solução completa para redes e grandes operações.',
-    features: [
-      'Produção em escala',
-      'Multi-unidades / franquias',
-      'Identidade visual dedicada',
-      'Gestão de conta dedicada',
-      'Integração com seu time',
-    ],
-    cta: 'Falar com especialista',
+      'Você recebe os vídeos no formato de cada canal, prontos para publicar. Se precisar mudar algo, a gente ajusta.',
+    tools: ['Premiere Pro', 'DaVinci Resolve', 'OpusClip', 'CapCut'],
   },
 ] as const;
 
 export const STATS = [
   { value: '+200', label: 'Vídeos entregues' },
-  { value: '48h', label: 'Entrega ágil' },
-  { value: '5x', label: 'Mais rápido que produção tradicional' },
-  { value: '100%', label: 'Orientado a resultados' },
+  { value: '48h', label: 'Prazo comum depois do roteiro aprovado' },
+  { value: '5x', label: 'Mais rápido que uma produção tradicional' },
+  { value: '1', label: 'Vídeo piloto para testar antes do pacote' },
+] as const;
+
+// Ferramentas por etapa da produção. Evite números que mudam rápido (versões,
+// quantidade de idiomas ou avatares): esse mercado muda todo mês.
+export const TOOL_CATEGORIES = [
+  {
+    icon: 'UserRound',
+    title: 'Avatares e apresentadores',
+    lead: 'Uma pessoa falando para a câmera a partir do roteiro, sem precisar gravar.',
+    tools: [
+      { name: 'HeyGen', use: 'Avatares realistas e gêmeo digital do próprio cliente.' },
+      { name: 'Synthesia', use: 'Padrão corporativo para treinamento e comunicação interna.' },
+      { name: 'Colossyan', use: 'Diálogos entre avatares e vídeos em formato de curso.' },
+      { name: 'Captions', use: 'Apresentador vertical, no ritmo de Reels e TikTok.' },
+    ],
+  },
+  {
+    icon: 'Clapperboard',
+    title: 'Cenas cinematográficas',
+    lead: 'Comerciais, B-roll e cenas inteiras criadas a partir de texto ou imagem.',
+    tools: [
+      { name: 'Google Veo', use: 'Imagem muito realista, já com áudio e diálogo.' },
+      { name: 'OpenAI Sora', use: 'Física convincente e cenas que contam uma história.' },
+      { name: 'Kling', use: 'Movimento humano natural por um preço bom.' },
+      { name: 'Runway', use: 'Mesmo personagem entre cenas e edição por comando de texto.' },
+      { name: 'Luma', use: 'Imagem em HDR com cara de comercial.' },
+    ],
+  },
+  {
+    icon: 'AudioLines',
+    title: 'Voz, dublagem e trilha',
+    lead: 'Locução, outros idiomas e música original.',
+    tools: [
+      { name: 'ElevenLabs', use: 'Locução, clonagem de voz e dublagem.' },
+      { name: 'HeyGen Translate', use: 'Dubla com a voz do apresentador e ajusta a boca.' },
+      { name: 'Suno', use: 'Trilha musical original para cada peça.' },
+      { name: 'Adobe Podcast', use: 'Áudio gravado no celular com som de estúdio.' },
+    ],
+  },
+  {
+    icon: 'SlidersHorizontal',
+    title: 'Edição e finalização',
+    lead: 'A IA adianta o trabalho e o editor finaliza.',
+    tools: [
+      { name: 'Premiere Pro + Firefly', use: 'Estende clipes, encontra cenas e gera legendas.' },
+      { name: 'DaVinci Resolve', use: 'Cor, isolamento de voz e reenquadramento.' },
+      { name: 'Descript', use: 'Edição pela transcrição, sem vícios de linguagem.' },
+      { name: 'Topaz Video AI', use: 'Upscale para 4K, estabilização e câmera lenta.' },
+    ],
+  },
+  {
+    icon: 'Scissors',
+    title: 'Cortes para redes',
+    lead: 'Um vídeo longo vira vários curtos.',
+    tools: [
+      { name: 'OpusClip', use: 'Encontra os melhores trechos de lives e podcasts.' },
+      { name: 'Submagic', use: 'Legendas animadas e B-roll automático.' },
+      { name: 'CapCut', use: 'Ajustes rápidos no formato de cada rede.' },
+    ],
+  },
+] as const;
+
+export const TOOL_COMBOS = [
+  { goal: 'Treinamento e comunicação interna', stack: ['Synthesia', 'HeyGen', 'ElevenLabs'] },
+  { goal: 'Você falando, sem precisar gravar', stack: ['HeyGen', 'ElevenLabs'] },
+  { goal: 'Comercial com cara de cinema', stack: ['Google Veo', 'Runway', 'Topaz Video AI'] },
+  { goal: 'Muitos vídeos para Reels e TikTok', stack: ['Captions', 'OpusClip', 'CapCut'] },
+  { goal: 'O mesmo vídeo em outros idiomas', stack: ['HeyGen Translate', 'ElevenLabs'] },
+] as const;
+
+export const TEAM = [
+  {
+    name: 'Leandro Assunção Alcantara',
+    initials: 'LA',
+    role: 'Direção, IA e automação',
+    bio: 'Cuida de como o vídeo é feito: escolhe as ferramentas, monta o fluxo de produção e automatiza o que dá para automatizar.',
+    skills: [
+      'Inteligência artificial aplicada',
+      'Automação de processos',
+      'Direção e produção de vídeo com IA',
+      'Avatares, vozes e fluxos de produção',
+    ],
+  },
+  {
+    name: 'Sophia Lauschner',
+    initials: 'SL',
+    role: 'Marketing e comunicação visual',
+    bio: 'Cuida do que o vídeo diz e de como ele aparece: a mensagem, o roteiro e a cara da sua marca em cada canal.',
+    skills: [
+      'Estratégia de marketing e conteúdo',
+      'Direção de arte e identidade visual',
+      'Roteiro e texto para redes',
+      'Planejamento de campanhas',
+    ],
+  },
+] as const;
+
+export const HIRE_PATHS = [
+  {
+    name: 'Vídeo piloto',
+    tag: 'Para começar',
+    description: 'Um vídeo para você ver o formato, o tom e o visual antes de fechar qualquer pacote.',
+    features: ['1 vídeo', 'Roteiro', 'Avatar e voz com IA', 'Legendas', '1 formato de entrega'],
+    cta: 'Pedir um piloto',
+  },
+  {
+    name: 'Produção recorrente',
+    tag: 'Para quem precisa de vídeo todo mês',
+    description: 'Um pacote mensal montado a partir do seu calendário, dos seus canais e do volume que faz sentido.',
+    features: [
+      'Vídeos novos todo mês',
+      'Formatos para cada canal',
+      'Avatares, cenas e motion graphics',
+      'Calendário de conteúdo',
+      'Revisões incluídas',
+    ],
+    cta: 'Pedir proposta',
+  },
 ] as const;
 
 export const FAQ_ITEMS = [
   {
     question: 'O que é um vídeo piloto?',
     answer:
-      'É um primeiro vídeo produzido com IA para validar o formato, o tom e a identidade visual antes de contratar um pacote recorrente. Ideal para testar a qualidade da Takeia com baixo risco.',
+      'É o primeiro vídeo, feito para você ver o formato, o tom e o visual antes de fechar um pacote. Um jeito de testar a Takeia sem arriscar muito.',
   },
   {
-    question: 'Os avatares e narrações são em português?',
+    question: 'Os avatares e as vozes são em português?',
     answer:
-      'Sim. Trabalhamos com avatares digitais e vozes geradas por IA em português do Brasil, com naturalidade e identidade adequada ao seu público.',
+      'Sim. Usamos avatares e vozes em português do Brasil, escolhidos para combinar com o seu público.',
   },
   {
-    question: 'Quanto tempo leva para produzir um vídeo?',
+    question: 'Quanto tempo leva para um vídeo ficar pronto?',
     answer:
-      'Após a aprovação do roteiro, a produção com IA é ágil — normalmente entre 48 e 72 horas para vídeos individuais, dependendo da complexidade e das revisões.',
+      'Depois que o roteiro é aprovado, de 48 a 72 horas. Depende da complexidade do vídeo e de quantas revisões forem necessárias.',
   },
   {
-    question: 'Vocês adaptam os vídeos para diferentes canais?',
+    question: 'Vocês adaptam o vídeo para cada rede?',
     answer:
-      'Sim. Adaptamos formato, proporção, legendas e ganchos para Instagram, TikTok, Facebook, YouTube Shorts e LinkedIn a partir de uma mesma base de conteúdo.',
+      'Sim. A partir do mesmo conteúdo, ajustamos proporção, legenda e gancho para Instagram, TikTok, Facebook, YouTube Shorts e LinkedIn.',
   },
   {
     question: 'Como funciona o orçamento?',
     answer:
-      'O orçamento é personalizado conforme volume, formatos e frequência. Solicite uma proposta pelo formulário ou WhatsApp e receba um diagnóstico gratuito.',
+      'O preço depende do volume, dos formatos e da frequência. Peça uma proposta pelo formulário ou pelo WhatsApp e fazemos o diagnóstico de graça.',
   },
 ] as const;

@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="container-px pt-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_auto]">
           <div className="max-w-sm">
-            <a href="#inicio" aria-label={`${SITE.brand} — início`}>
+            <a href="#inicio" aria-label={`${SITE.brand}, voltar ao início`}>
               <Logo />
             </a>
             <p className="mt-5 text-[15px] leading-relaxed text-stone-400">{SITE.slogan}</p>
@@ -61,7 +61,7 @@ export default function Footer() {
           </p>
           <p className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-rec-500" />
-            Produção de vídeos com Inteligência Artificial
+            Vídeos com inteligência artificial
           </p>
         </div>
       </div>

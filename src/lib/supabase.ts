@@ -7,7 +7,7 @@ export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
 /**
  * Sem as variáveis de ambiente o `createClient` lança, e a exceção subiria
- * ainda no import — derrubando a página inteira antes do React montar.
+ * ainda no import, derrubando a página inteira antes do React montar.
  * Como o Supabase atende apenas ao formulário de contato, aqui o cliente
  * fica nulo e a falha se limita ao envio do formulário.
  */

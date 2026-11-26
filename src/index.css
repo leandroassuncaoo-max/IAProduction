@@ -25,7 +25,7 @@
     @apply py-24 sm:py-28 lg:py-36;
   }
 
-  /* "● CENA 01 / SOLUÇÕES" — rótulo de claquete usado em cada seção. */
+  /* "● CENA 01 / SOLUÇÕES": rótulo de claquete usado em cada seção. */
   .eyebrow {
     @apply inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-stone-400;
   }

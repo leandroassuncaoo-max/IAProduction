@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
-import { NAV_LINKS, whatsappProposalLink, SITE } from '@/lib/constants';
+import { NAV_LINKS, CONTACT_ANCHOR, SITE } from '@/lib/constants';
 import Logo from '@/components/Logo';
 
 export default function Header() {
@@ -49,7 +49,7 @@ export default function Header() {
             : 'border border-transparent'
         }`}
       >
-        <a href="#inicio" aria-label={`${SITE.brand} — início`} onClick={() => setOpen(false)}>
+        <a href="#inicio" aria-label={`${SITE.brand}, voltar ao início`} onClick={() => setOpen(false)}>
           <Logo />
         </a>
 
@@ -75,13 +75,8 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={whatsappProposalLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-light hidden px-5 py-2.5 sm:inline-flex"
-          >
-            Solicitar proposta
+          <a href={CONTACT_ANCHOR} className="btn-light hidden px-5 py-2.5 sm:inline-flex">
+            Pedir diagnóstico
             <ArrowUpRight className="h-4 w-4" />
           </a>
           <button
@@ -118,14 +113,8 @@ export default function Header() {
               {link.label}
             </a>
           ))}
-          <a
-            href={whatsappProposalLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setOpen(false)}
-            className="btn-primary mt-2"
-          >
-            Solicitar proposta
+          <a href={CONTACT_ANCHOR} onClick={() => setOpen(false)} className="btn-primary mt-2">
+            Pedir diagnóstico
           </a>
         </nav>
       </div>

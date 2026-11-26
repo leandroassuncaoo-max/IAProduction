@@ -1,11 +1,11 @@
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
-import TrustBar from '@/components/TrustBar';
-import Solutions from '@/components/Solutions';
-import HowItWorks from '@/components/HowItWorks';
-import Portfolio from '@/components/Portfolio';
-import Plans from '@/components/Plans';
-import About from '@/components/About';
+import Partners from '@/components/Partners';
+import Formats from '@/components/Formats';
+import Works from '@/components/Works';
+import Backstage from '@/components/Backstage';
+import Team from '@/components/Team';
+import Hire from '@/components/Hire';
 import FAQ from '@/components/FAQ';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
@@ -20,12 +20,12 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <TrustBar />
-        <Solutions />
-        <HowItWorks />
-        <Portfolio />
-        <Plans />
-        <About />
+        <Partners />
+        <Formats />
+        <Works />
+        <Backstage />
+        <Team />
+        <Hire />
         <FAQ />
         <Contact />
       </main>

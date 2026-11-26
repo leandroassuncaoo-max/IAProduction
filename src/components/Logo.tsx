@@ -1,6 +1,6 @@
 /**
  * Marca da Takeia: o visor da câmera com o ponto de REC no centro.
- * O wordmark destaca o "ia" final — take + IA.
+ * O wordmark destaca o "ia" final: take + IA.
  */
 export function LogoMark({ className = 'h-8 w-8' }: { className?: string }) {
   return (
