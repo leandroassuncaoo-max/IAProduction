@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import RevealWords from '@/components/RevealWords';
 
 type Props = {
   scene: string;
@@ -27,7 +28,9 @@ export default function SectionHeading({
         <span className="text-stone-600">/</span>
         {label}
       </span>
-      <h2 className="heading-lg mt-5 text-balance">{title}</h2>
+      <h2 className="heading-lg mt-5 text-balance">
+        <RevealWords>{title}</RevealWords>
+      </h2>
       {intro && <p className={`body-lg mt-5 ${centered ? 'mx-auto max-w-2xl' : 'max-w-2xl'}`}>{intro}</p>}
     </div>
   );

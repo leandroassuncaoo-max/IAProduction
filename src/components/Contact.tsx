@@ -2,10 +2,17 @@ import { useState, type FormEvent } from 'react';
 import { Loader2, CheckCircle2, AlertCircle, MessageCircle, Mail, ArrowUpRight } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { whatsappLink, whatsappWith, SITE, SERVICES } from '@/lib/constants';
+import RevealWords from '@/components/RevealWords';
+import Spotlight from '@/components/Spotlight';
+import SelectField from '@/components/SelectField';
+import { trackSpotlight } from '@/lib/spotlight';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
-const SERVICE_OPTIONS = SERVICES.map((s) => s.title);
+const SERVICE_OPTIONS = [
+  ...SERVICES.map((s) => ({ value: s.title, label: s.title })),
+  { value: 'Outro', label: 'Outro / não sei ainda' },
+];
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
@@ -87,7 +94,9 @@ export default function Contact() {
               Contato
             </span>
             <h2 className="heading-xl mt-6 text-balance">
-              Pronto para o <span className="accent-serif text-rec-400">primeiro take?</span>
+              <RevealWords>
+                Pronto para o <span className="accent-serif text-rec-400">primeiro take?</span>
+              </RevealWords>
             </h2>
             <p className="body-lg mt-6 max-w-lg">
               Conte o que você precisa e mandamos um diagnóstico e uma proposta, sem custo. Se
@@ -128,9 +137,13 @@ export default function Contact() {
           </div>
 
           {/* Direita: formulário */}
-          <div className="reveal rounded-3xl border border-white/10 bg-ink-900 p-6 sm:p-10">
+          <div
+            onPointerMove={trackSpotlight}
+            className="spot reveal relative rounded-3xl border border-white/10 bg-ink-900 p-6 sm:p-10"
+          >
+            <Spotlight size={620} />
             {status === 'success' ? (
-              <div className="flex h-full flex-col items-center justify-center py-10 text-center">
+              <div className="relative flex h-full flex-col items-center justify-center py-10 text-center">
                 <CheckCircle2 className="h-14 w-14 text-success-400" />
                 <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight text-paper">
                   {sentVia === 'whatsapp' ? 'Falta só enviar!' : 'Recebemos seu contato!'}
@@ -145,7 +158,7 @@ export default function Contact() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="relative space-y-5">
                 <div className="mb-2 flex items-center justify-between border-b border-white/[0.08] pb-5">
                   <h3 className="font-display text-xl font-semibold tracking-tight text-paper">
                     Diagnóstico gratuito
@@ -202,19 +215,12 @@ export default function Contact() {
                 </div>
 
                 <Field label="Solução de interesse" htmlFor="service">
-                  <select id="service" name="service" className="form-input" defaultValue="">
-                    <option value="" disabled>
-                      Selecione uma opção
-                    </option>
-                    {SERVICE_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt} className="bg-ink-800">
-                        {opt}
-                      </option>
-                    ))}
-                    <option value="Outro" className="bg-ink-800">
-                      Outro / não sei ainda
-                    </option>
-                  </select>
+                  <SelectField
+                    id="service"
+                    name="service"
+                    placeholder="Selecione uma opção"
+                    options={SERVICE_OPTIONS}
+                  />
                 </Field>
 
                 <Field label="Mensagem" htmlFor="message">
@@ -249,7 +255,7 @@ export default function Contact() {
                     </>
                   ) : (
                     <>
-                      Solicitar diagnóstico
+                      Pedir diagnóstico
                       <ArrowUpRight className="h-4 w-4" />
                     </>
                   )}
@@ -276,11 +282,15 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div>
+    <div className="group/field">
       <label
         htmlFor={htmlFor}
-        className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-stone-400"
+        className="mb-2 flex items-center font-mono text-[11px] uppercase tracking-wider text-stone-400 transition-colors group-focus-within/field:text-rec-300"
       >
+        <span
+          aria-hidden="true"
+          className="mr-0 h-1.5 w-0 rounded-full bg-rec-500 transition-all duration-300 group-focus-within/field:mr-2 group-focus-within/field:w-1.5"
+        />
         {label}
       </label>
       {children}

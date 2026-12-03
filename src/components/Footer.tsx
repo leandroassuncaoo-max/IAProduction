@@ -1,8 +1,21 @@
 import { ArrowUp } from 'lucide-react';
 import { NAV_LINKS, SITE, whatsappLink } from '@/lib/constants';
+import type { CSSProperties } from 'react';
 import Logo from '@/components/Logo';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { useScrollProgress } from '@/hooks/useScrollProgress';
 
 export default function Footer() {
+  const reduced = usePrefersReducedMotion();
+  const markRef = useScrollProgress<HTMLDivElement>(
+    (rect, vh) => (vh - rect.top) / rect.height,
+    (p, el) => {
+      el.style.setProperty('--f', p.toFixed(4));
+      el.style.setProperty('--c', Math.min(1, Math.max(0, (p - 0.7) / 0.25)).toFixed(4));
+    },
+    !reduced
+  );
+
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.08] bg-ink-950">
       <div className="container-px pt-16">
@@ -66,10 +79,21 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Wordmark gigante, cortado na base como o fim de um rolo de filme */}
-      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
-        <div className="-mb-[0.1em] text-center font-display text-[27vw] font-semibold leading-none tracking-[-0.06em] text-white/[0.04]">
-          take<span className="text-rec-500/25">ia</span>
+      {/* Wordmark gigante, cortado na base como o fim de um rolo de filme. Sobe com o scroll. */}
+      <div
+        ref={markRef}
+        aria-hidden="true"
+        className="end-mark pointer-events-none relative select-none overflow-hidden"
+        style={{ '--f': reduced ? 1 : 0, '--c': reduced ? 1 : 0 } as CSSProperties}
+      >
+        <p className="end-cut absolute inset-x-0 top-[6%] z-10 text-center">
+          <span className="accent-serif text-5xl text-rec-400 sm:text-7xl">Corta!</span>
+          <span className="mt-2 block font-mono text-[10px] uppercase tracking-[0.25em] text-stone-500">
+            Fim do take · obrigado por assistir
+          </span>
+        </p>
+        <div className="end-word -mb-[0.1em] text-center font-display text-[27vw] font-semibold leading-none tracking-[-0.06em] text-white/[0.04]">
+          take<span className="end-ia">ia</span>
         </div>
       </div>
     </footer>

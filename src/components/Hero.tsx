@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Captions, Mic, ScrollText, Wand2, Check, Volume2, VolumeX, Play } from 'lucide-react';
 import { CONTACT_ANCHOR } from '@/lib/constants';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import RevealWords from '@/components/RevealWords';
+import Magnetic from '@/components/Magnetic';
 
 const INDICATORS = [
   { icon: Wand2, label: 'Vídeos sob medida' },
@@ -9,6 +11,9 @@ const INDICATORS = [
   { icon: Captions, label: 'Legendas e formatos por canal' },
   { icon: Mic, label: 'Pronto em 48 a 72 horas' },
 ];
+
+// Os canais que se alternam no texto de abertura.
+const CHANNELS = ['redes sociais.', 'o LinkedIn.', 'treinamentos.', 'comunicação interna.'];
 
 // O que a avatar fala no vídeo do topo, em blocos de legenda.
 const CAPTION_CHUNKS = [
@@ -47,19 +52,32 @@ export default function Hero() {
             </span>
 
             <h1 className="heading-xl mt-7 text-balance">
-              Do roteiro ao vídeo pronto, <span className="accent-serif text-rec-400">em um só take.</span>
+              <RevealWords>
+                Do roteiro ao vídeo pronto, <span className="accent-serif text-rec-400">em um só take.</span>
+              </RevealWords>
             </h1>
 
             <p className="body-lg mt-7 max-w-xl">
-              Produzimos vídeos com IA para redes sociais, LinkedIn, treinamentos e comunicação interna.
+              <span className="sr-only">
+                Produzimos vídeos com IA para redes sociais, LinkedIn, treinamentos e comunicação interna.
+              </span>
+              <span aria-hidden="true" className="block">
+                Produzimos vídeos com IA para{' '}
+                {/* No celular a palavra ganha linha própria: trocar de palavra não empurra o texto. */}
+                <span className="block sm:inline">
+                  <RotatingWord words={CHANNELS} />
+                </span>
+              </span>
               Você aprova o roteiro e recebe o vídeo pronto para publicar.
             </p>
 
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <a href={CONTACT_ANCHOR} className="btn-primary group px-7">
-                Pedir diagnóstico
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
+              <Magnetic className="flex sm:inline-flex">
+                <a href={CONTACT_ANCHOR} className="btn-primary group w-full px-7">
+                  Pedir diagnóstico
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              </Magnetic>
               <a href="#formatos" className="btn-secondary px-7">
                 Ver formatos
               </a>
@@ -84,6 +102,24 @@ export default function Hero() {
         </ul>
       </div>
     </section>
+  );
+}
+
+/** Troca a palavra a cada 2,4 s, entrando de baixo e saindo do desfoque. Parada com "reduzir movimento". */
+function RotatingWord({ words }: { words: string[] }) {
+  const reduced = usePrefersReducedMotion();
+  const [i, setI] = useState(0);
+
+  useEffect(() => {
+    if (reduced) return;
+    const id = window.setInterval(() => setI((v) => (v + 1) % words.length), 2400);
+    return () => window.clearInterval(id);
+  }, [reduced, words.length]);
+
+  return (
+    <span key={i} className="rotate-word inline-block whitespace-nowrap text-paper underline decoration-rec-500/70 decoration-2 underline-offset-[6px]">
+      {words[i]}
+    </span>
   );
 }
 

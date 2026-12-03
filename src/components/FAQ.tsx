@@ -28,15 +28,25 @@ export default function FAQ() {
               const isOpen = open === i;
               const panelId = `faq-panel-${i}`;
               return (
-                <div key={item.question} className="border-b border-white/10">
+                <div key={item.question} className="relative border-b border-white/10">
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -left-px bottom-0 top-0 w-[2px] origin-top bg-gradient-to-b from-rec-500 to-rec-500/0 transition-transform duration-500 ${
+                      isOpen ? 'scale-y-100' : 'scale-y-0'
+                    }`}
+                  />
                   <button
                     type="button"
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="group flex w-full items-start gap-5 py-7 text-left"
+                    className="group flex w-full items-start gap-5 py-7 pl-4 text-left transition-colors hover:bg-white/[0.015]"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                   >
-                    <span className="mt-1.5 font-mono text-[11px] text-stone-600">
+                    <span
+                      className={`mt-1.5 font-mono text-[11px] transition-colors ${
+                        isOpen ? 'text-rec-400' : 'text-stone-600 group-hover:text-stone-400'
+                      }`}
+                    >
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span
@@ -63,7 +73,7 @@ export default function FAQ() {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="pb-7 pl-10 pr-14 text-[15px] leading-relaxed text-stone-400 sm:text-base">
+                      <p className="pb-7 pl-14 pr-14 text-[15px] leading-relaxed text-stone-400 sm:text-base">
                         {item.answer}
                       </p>
                     </div>

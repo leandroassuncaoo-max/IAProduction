@@ -1,11 +1,11 @@
 import { PARTNERS } from '@/lib/constants';
 
-/** Faixa de parceiros. Os logos aparecem em branco, para não brigar com a paleta do site. */
+/** Faixa de clientes. Os logos aparecem em branco, para não brigar com a paleta do site. */
 export default function Partners() {
   return (
-    <section aria-label="Parceiros" className="border-y border-white/[0.06] bg-ink-900/60">
+    <section aria-label="Clientes" className="border-y border-white/[0.06] bg-ink-900/60">
       <div className="container-px flex flex-col items-center gap-6 py-8 md:flex-row md:gap-10">
-        <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.2em] text-stone-500">Parceiros</p>
+        <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.2em] text-stone-500">Clientes</p>
         <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-12 gap-y-6 md:justify-between">
           {PARTNERS.map((p) => (
             <li key={p.name}>
@@ -29,7 +29,13 @@ export default function Partners() {
                   ))
                 ) : (
                   // Sem arquivo de logo: o nome vira um wordmark.
-                  <span className="font-display text-lg font-semibold leading-none tracking-[-0.03em] text-paper">
+                  <span
+                    className={
+                      'script' in p
+                        ? 'font-serif text-2xl italic leading-none tracking-[-0.01em] text-paper'
+                        : 'font-display text-lg font-semibold leading-none tracking-[-0.03em] text-paper'
+                    }
+                  >
                     {p.name}
                   </span>
                 )}

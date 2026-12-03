@@ -4,6 +4,12 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Cinzas dos rótulos pequenos, um pouco mais claros que o padrão do Tailwind para passar
+        // do contraste mínimo (4,5:1) sobre o fundo escuro.
+        stone: {
+          500: '#8a847e',
+          600: '#837d77',
+        },
         // Pretos quentes de sala de edição.
         ink: {
           950: '#09090a',

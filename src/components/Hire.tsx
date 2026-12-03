@@ -1,6 +1,9 @@
 import { Check, ArrowUpRight } from 'lucide-react';
 import { HIRE_PATHS, CONTACT_ANCHOR } from '@/lib/constants';
 import SectionHeading from '@/components/SectionHeading';
+import Spotlight from '@/components/Spotlight';
+import { trackSpotlight } from '@/lib/spotlight';
+import Magnetic from '@/components/Magnetic';
 
 /** Como contratar: dois caminhos, preço sob consulta. */
 export default function Hire() {
@@ -28,13 +31,15 @@ export default function Hire() {
             return (
               <div
                 key={path.name}
-                className={`reveal relative flex flex-col rounded-3xl p-8 sm:p-10 ${
+                onPointerMove={trackSpotlight}
+                className={`spot reveal relative flex flex-col rounded-3xl p-8 sm:p-10 ${
                   hi
                     ? 'bg-paper text-ink-950 shadow-[0_40px_100px_-30px_rgba(255,77,46,0.45)]'
                     : 'border border-white/[0.08] bg-ink-900'
                 }`}
                 style={{ transitionDelay: `${i * 80}ms` }}
               >
+                <Spotlight size={460} tone={hi ? 'light' : 'dark'} />
                 <span className={`font-mono text-[11px] uppercase tracking-[0.2em] ${hi ? 'text-ink-500' : 'text-stone-500'}`}>
                   {path.tag}
                 </span>
@@ -58,13 +63,15 @@ export default function Hire() {
                   ))}
                 </ul>
 
-                <a
-                  href={CONTACT_ANCHOR}
-                  className={`mt-10 ${hi ? 'btn bg-ink-950 text-paper hover:bg-ink-800' : 'btn-secondary'}`}
-                >
-                  {path.cta}
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
+                <Magnetic className="mt-10 flex" strength={0.12}>
+                  <a
+                    href={CONTACT_ANCHOR}
+                    className={`w-full ${hi ? 'btn bg-ink-950 text-paper hover:bg-ink-800' : 'btn-secondary'}`}
+                  >
+                    {path.cta}
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </Magnetic>
               </div>
             );
           })}

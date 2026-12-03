@@ -29,7 +29,7 @@ export const NAV_LINKS = [
   { label: 'Contato', href: '#contato' },
 ] as const;
 
-// Parceiros mostrados na faixa logo abaixo do topo. `logo` aponta para /public;
+// Clientes mostrados na faixa logo abaixo do topo. `logo` aponta para /public;
 // `height` equilibra o peso visual de cada marca (os arquivos têm respiros diferentes).
 export const PARTNERS = [
   {
@@ -41,6 +41,8 @@ export const PARTNERS = [
   { name: 'Consolida', href: 'https://oconsolida.com/', logo: ['/parceiros/consolida.svg'], height: 'h-[18px]' },
   { name: 'Emiteaí', href: 'https://emiteai.com.br/', logo: ['/parceiros/emiteai.svg'], height: 'h-6' },
   { name: 'HubVinte01', href: 'https://www.instagram.com/hubvinte01/', logo: [], height: 'h-6' },
+  // O logo da Fina Flor é um manuscrito: sem arquivo, o nome entra na serifa itálica do site.
+  { name: 'Fina Flor', href: 'https://www.instagram.com/finaflordecore/', logo: [], height: 'h-6', script: true },
 ] as const;
 
 export const SERVICES = [
@@ -50,6 +52,14 @@ export const SERVICES = [
   { title: 'Institucional e campanhas' },
   { title: 'Avatares e narração com IA' },
   { title: 'Produção recorrente' },
+] as const;
+
+/** Fim da seção Formatos: o que também sai do mesmo roteiro, cada item leva aonde ele aparece no site. */
+export const ALSO_MADE = [
+  { title: 'Institucional e campanhas', where: 'Trabalhos', href: '#trabalhos' },
+  { title: 'Avatares e narração com IA', where: 'Quem dirige', href: '#equipe' },
+  { title: 'Comunicação interna', where: 'Contato', href: '#contato' },
+  { title: 'Produção recorrente', where: 'Contratar', href: '#contratar' },
 ] as const;
 
 /** O mesmo roteiro em três formatos. Os vídeos ficam em /public/videos. */
@@ -238,9 +248,11 @@ export const TOOL_COMBOS = [
 
 export const TEAM = [
   {
-    name: 'Leandro Assunção Alcantara',
+    name: 'Leandro Alcantara',
     initials: 'LA',
     role: 'Direção, IA e automação',
+    video: '/videos/apresentacao-leandro.mp4',
+    poster: '/videos/apresentacao-leandro.jpg',
     bio: 'Cuida de como o vídeo é feito: escolhe as ferramentas, monta o fluxo de produção e automatiza o que dá para automatizar.',
     skills: [
       'Inteligência artificial aplicada',
@@ -252,7 +264,9 @@ export const TEAM = [
   {
     name: 'Sophia Lauschner',
     initials: 'SL',
-    role: 'Marketing e comunicação visual',
+    role: 'Direção criativa e marketing com IA',
+    video: '/videos/apresentacao-sophia.mp4',
+    poster: '/videos/apresentacao-sophia.jpg',
     bio: 'Cuida do que o vídeo diz e de como ele aparece: a mensagem, o roteiro e a cara da sua marca em cada canal.',
     skills: [
       'Estratégia de marketing e conteúdo',

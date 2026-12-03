@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
-import { FORMAT_DEMOS, FORMAT_SCRIPT, SERVICES } from '@/lib/constants';
+import { ArrowDownRight, Volume2, VolumeX } from 'lucide-react';
+import { ALSO_MADE, FORMAT_DEMOS, FORMAT_SCRIPT } from '@/lib/constants';
 import SectionHeading from '@/components/SectionHeading';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import Spotlight from '@/components/Spotlight';
+import { trackSpotlight } from '@/lib/spotlight';
 
 /** "Um roteiro, três vídeos": a mesma fala em Reels, LinkedIn e Treinamento. */
 export default function Formats() {
@@ -83,12 +85,14 @@ export default function Formats() {
                     aria-selected={on}
                     aria-controls="formato-painel"
                     onClick={() => setActive(i)}
-                    className={`flex flex-col items-start rounded-2xl border px-4 py-3 text-left transition-colors ${
+                    onPointerMove={trackSpotlight}
+                    className={`spot relative flex flex-col items-start rounded-2xl border px-4 py-3 text-left transition-colors ${
                       on
                         ? 'border-rec-500/60 bg-rec-500/10 text-paper'
                         : 'border-white/10 text-stone-400 hover:border-white/25 hover:text-paper'
                     }`}
                   >
+                    <Spotlight size={220} />
                     <span className="font-mono text-[10px] uppercase tracking-wider text-stone-500">{d.ratio}</span>
                     <span className="mt-1 text-sm font-semibold">{d.label}</span>
                   </button>
@@ -110,8 +114,10 @@ export default function Formats() {
           <div
             id="formato-painel"
             role="tabpanel"
-            className="reveal relative flex min-h-[420px] items-center justify-center rounded-3xl border border-white/[0.08] bg-ink-900 p-6 sm:min-h-[560px] sm:p-10"
+            onPointerMove={trackSpotlight}
+            className="spot reveal relative flex min-h-[420px] items-center justify-center rounded-3xl border border-white/[0.08] bg-ink-900 p-6 sm:min-h-[560px] sm:p-10"
           >
+            <Spotlight size={560} />
             <span className="absolute left-6 top-6 font-mono text-[10px] uppercase tracking-wider text-stone-500">
               {demo.label} · {demo.ratio}
             </span>
@@ -142,16 +148,29 @@ export default function Formats() {
           </div>
         </div>
 
-        <div className="reveal mt-12 flex flex-col gap-4 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center">
-          <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.2em] text-stone-500">Também fazemos</p>
-          <ul className="flex flex-wrap gap-2">
-            {SERVICES.map((s) => (
-              <li key={s.title} className="chip">
-                {s.title}
+        {/* Mini índice: o que também sai do mesmo roteiro e onde ver no site. */}
+        <nav
+          aria-label="Também sai do mesmo roteiro"
+          className="reveal mt-12 border-t border-white/[0.08] pt-8"
+        >
+          <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.2em] text-stone-500">Também sai do mesmo roteiro</p>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:flex lg:flex-wrap">
+            {ALSO_MADE.map((item) => (
+              <li key={item.title}>
+                <a
+                  href={item.href}
+                  className="group flex h-full items-center justify-between gap-4 rounded-full border border-white/10 bg-white/[0.03] py-2.5 pl-4 pr-3.5 transition-colors duration-300 hover:border-rec-500/50 hover:bg-rec-500/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-rec-400"
+                >
+                  <span className="text-sm font-medium text-paper lg:whitespace-nowrap">{item.title}</span>
+                  <span className="flex shrink-0 items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-stone-500 transition-colors group-hover:text-rec-400">
+                    {item.where}
+                    <ArrowDownRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                  </span>
+                </a>
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
       </div>
     </section>
   );
