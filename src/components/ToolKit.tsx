@@ -10,7 +10,6 @@ import {
 import { useId, useState } from 'react';
 import { TOOL_CATEGORIES, TOOL_COMBOS } from '@/lib/constants';
 import RevealWords from '@/components/RevealWords';
-import { useGlowBorders } from '@/hooks/useGlowBorders';
 
 const ICONS: Record<string, LucideIcon> = {
   UserRound,
@@ -27,11 +26,10 @@ const SPANS = ['lg:col-span-3', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-2
 const TOTAL = TOOL_CATEGORIES.reduce((n, c) => n + c.tools.length, 0);
 
 export default function ToolKit() {
-  const glow = useGlowBorders<HTMLDivElement>();
   const [open, setOpen] = useState(false);
   const panelId = useId();
   return (
-    <div ref={glow.ref} onPointerMove={glow.onPointerMove} onPointerLeave={glow.onPointerLeave}>
+    <div>
       <div className="reveal flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <h3 className="font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">
           <RevealWords>
@@ -44,7 +42,7 @@ export default function ToolKit() {
         </p>
       </div>
 
-      <div className="glow-card reveal card relative mt-8 p-7 sm:p-8 lg:p-10">
+      <div className="reveal card relative mt-8 p-7 sm:p-8 lg:p-10">
         <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-12">
           <div>
             <span className="eyebrow">
@@ -115,7 +113,7 @@ export default function ToolKit() {
               return (
                 <article
                   key={category.title}
-                  className={`glow-card card relative flex flex-col p-7 sm:p-8 ${SPANS[i]} ${isLast ? 'sm:col-span-2' : ''}`}
+                  className={`card relative flex flex-col p-7 sm:p-8 ${SPANS[i]} ${isLast ? 'sm:col-span-2' : ''}`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-white/[0.04] text-paper">

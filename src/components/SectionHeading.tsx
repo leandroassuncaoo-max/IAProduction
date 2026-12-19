@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import RevealWords from '@/components/RevealWords';
 
 type Props = {
-  scene: string;
   label: string;
   title: ReactNode;
   intro?: ReactNode;
@@ -10,9 +9,8 @@ type Props = {
   className?: string;
 };
 
-/** Cabeçalho de seção no formato de claquete: "● CENA 01 / SOLUÇÕES". */
+/** Cabeçalho de seção: rótulo curto com o ponto de REC, título e texto de apoio. */
 export default function SectionHeading({
-  scene,
   label,
   title,
   intro,
@@ -24,8 +22,6 @@ export default function SectionHeading({
     <div className={`reveal ${centered ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'} ${className}`}>
       <span className="eyebrow">
         <span className="eyebrow-dot" />
-        Cena {scene}
-        <span className="text-stone-600">/</span>
         {label}
       </span>
       <h2 className="heading-lg mt-5 text-balance">

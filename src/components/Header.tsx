@@ -1,25 +1,20 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { NAV_LINKS, CONTACT_ANCHOR, SITE } from '@/lib/constants';
 import Logo from '@/components/Logo';
-import Magnetic from '@/components/Magnetic';
 
-// A página inteira vira um "filme" de 1min30: o timecode do menu anda com o scroll.
-const RUNTIME = 90;
-const pad = (n: number) => String(n).padStart(2, '0');
-const timecode = (s: number) =>
-  `00:${pad(Math.floor(s / 60))}:${pad(Math.floor(s) % 60)}:${pad(Math.floor((s % 1) * 24))}`;
-
+/**
+ * Menu em pílula (referência: Dynamic Island TOC, 21st.dev).
+ * Fechado, mostra em que parte da página a pessoa está e quanto já rolou (o anel).
+ * Aberto, lista as seções. No desktop abre ao passar o mouse; no celular, ao tocar.
+ */
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<string>('#inicio');
-  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+  const [active, setActive] = useState<string>(NAV_LINKS[0].href);
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
-  const tcRef = useRef<HTMLSpanElement>(null);
 
-  // Barra de reprodução e timecode: atualizados direto no DOM, sem re-render a cada quadro.
+  // Anel de progresso e seção atual, calculados na rolagem.
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -27,45 +22,11 @@ export default function Header() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       headerRef.current?.style.setProperty('--page', p.toFixed(4));
-      if (tcRef.current) tcRef.current.textContent = timecode(p * RUNTIME);
-      setScrolled(window.scrollY > 24);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, []);
 
-  // Pílula do menu: mede o link ativo e desliza até ele.
-  useLayoutEffect(() => {
-    const nav = navRef.current;
-    if (!nav) return;
-    const measure = () => {
-      const el = nav.querySelector<HTMLElement>(`a[href="${active}"]`);
-      setPill(el ? { left: el.offsetLeft, width: el.offsetWidth } : null);
-    };
-    measure();
-    document.fonts?.ready.then(measure).catch(() => undefined);
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, [active]);
-
-  // Destaca no menu a última seção cujo topo já passou do meio da tela.
-  // (Pelo scroll, e não por interseção, para não travar quando a página salta direto para o fim.)
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
+      // A seção atual é a última cujo topo já passou do meio da tela.
       const mid = window.innerHeight * 0.5;
       const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      let current = NAV_LINKS[0].href as string;
+      let current: string = NAV_LINKS[0].href;
       for (const link of NAV_LINKS) {
         const el = document.querySelector<HTMLElement>(link.href);
         if (el && (el.getBoundingClientRect().top <= mid || atEnd)) current = link.href;
@@ -85,111 +46,95 @@ export default function Header() {
     };
   }, []);
 
+  // Fecha com Esc ou ao clicar fora.
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onDown = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
     return () => {
-      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onDown);
     };
   }, [open]);
 
+  const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const current = NAV_LINKS.find((l) => l.href === active) ?? NAV_LINKS[0];
+
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-      {/* Barra de reprodução: quanto da página já passou. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-white/[0.04]">
-        <div className="page-fill absolute inset-0 origin-left bg-gradient-to-r from-rec-700 via-rec-500 to-rec-400" />
-        <span className="page-head absolute top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-rec-400" />
-      </div>
-      <div
-        className={`mx-auto flex h-14 max-w-7xl items-center justify-between rounded-full pl-4 pr-2 transition-all duration-500 sm:h-16 sm:pl-5 ${
-          scrolled || open
-            ? 'border border-white/10 bg-ink-900/75 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl'
-            : 'border border-transparent'
-        }`}
-      >
-        <a href="#inicio" aria-label={`${SITE.brand}, voltar ao início`} onClick={() => setOpen(false)}>
+    <header ref={headerRef} className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5">
+      {/* Véu no topo: o conteúdo some por baixo do menu em vez de bater no logo. */}
+      <div aria-hidden="true" className="nav-veil absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink-950 from-45% to-transparent" />
+      <div className="relative mx-auto flex h-12 max-w-7xl items-center justify-between">
+        <a href="#inicio" aria-label={`${SITE.brand}, voltar ao início`} className="nav-logo pointer-events-auto">
           <Logo />
         </a>
-        <span
-          ref={tcRef}
-          aria-hidden="true"
-          className="mr-auto hidden pl-4 font-mono text-[10px] tabular-nums tracking-wider text-stone-500 xl:inline"
+
+        <nav
+          ref={navRef}
+          aria-label="Menu principal"
+          className="pointer-events-auto relative lg:absolute lg:left-1/2 lg:-translate-x-1/2"
+          onMouseEnter={() => canHover() && setOpen(true)}
+          onMouseLeave={() => canHover() && setOpen(false)}
         >
-          00:00:00:00
-        </span>
-
-        <nav ref={navRef} className="relative hidden items-center gap-0.5 lg:flex xl:mr-auto" aria-label="Menu principal">
-          <span
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-y-0 rounded-full bg-white/[0.07] transition-[left,width,opacity] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
-              pill ? 'opacity-100' : 'opacity-0'
-            }`}
-            style={{ left: pill?.left ?? 0, width: pill?.width ?? 0 }}
-          >
-            <span className="absolute -top-[9px] left-1/2 h-[3px] w-7 -translate-x-1/2 rounded-full bg-rec-500 shadow-[0_0_14px_3px_rgba(255,77,46,0.65)]" />
-            <span className="absolute -top-3 left-1/2 h-7 w-14 -translate-x-1/2 rounded-full bg-rec-500/20 blur-md" />
-          </span>
-          {NAV_LINKS.filter((l) => l.href !== '#inicio').map((link) => {
-            const isActive = active === link.href;
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                aria-current={isActive ? 'true' : undefined}
-                className={`relative z-10 rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors ${
-                  isActive ? 'text-paper' : 'text-stone-400 hover:text-paper'
-                }`}
-              >
-                {link.label}
-              </a>
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <Magnetic className="hidden sm:inline-flex">
-            <a href={CONTACT_ANCHOR} className="btn-light px-5 py-2.5">
-              Pedir diagnóstico
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </Magnetic>
           <button
             type="button"
-            onClick={() => setOpen((v) => !v)}
-            className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 text-paper lg:hidden"
-            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            onClick={() => setOpen((v) => (canHover() ? true : !v))}
             aria-expanded={open}
-            aria-controls="menu-mobile"
+            aria-controls="menu-secoes"
+            className="flex h-11 items-center gap-2.5 rounded-full border border-white/10 bg-ink-900/80 pl-3 pr-3.5 text-sm font-medium text-paper shadow-[0_10px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-colors hover:border-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-rec-400"
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            <svg viewBox="0 0 18 18" className="h-[18px] w-[18px] -rotate-90" aria-hidden="true">
+              <circle cx="9" cy="9" r="7" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="2" />
+              <circle cx="9" cy="9" r="7" fill="none" stroke="#ff4d2e" strokeWidth="2" strokeLinecap="round" className="nav-ring" />
+            </svg>
+            <span className="min-w-[5.5rem] text-left">{current.label}</span>
+            <ChevronDown className={`h-4 w-4 text-stone-400 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
           </button>
-        </div>
-      </div>
 
-      {/* Mobile menu */}
-      <div
-        id="menu-mobile"
-        className={`mx-auto mt-2 max-w-7xl overflow-hidden rounded-3xl border border-white/10 bg-ink-900/95 backdrop-blur-xl transition-all duration-300 lg:hidden ${
-          open ? 'max-h-[560px] opacity-100' : 'pointer-events-none max-h-0 opacity-0'
-        }`}
-      >
-        <nav className="flex flex-col p-3" aria-label="Menu mobile">
-          {NAV_LINKS.map((link, i) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="flex items-baseline gap-4 rounded-2xl px-4 py-3 text-lg font-medium text-paper transition-colors hover:bg-white/5"
-            >
-              <span className="font-mono text-[11px] text-stone-500">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              {link.label}
-            </a>
-          ))}
-          <a href={CONTACT_ANCHOR} onClick={() => setOpen(false)} className="btn-primary mt-2">
-            Pedir diagnóstico
-          </a>
+          {/* O pt-2 faz a lista encostar na pílula, para o mouse não "cair" no caminho. */}
+          <div
+            id="menu-secoes"
+            className={`absolute right-0 top-full w-60 pt-2 transition-[opacity,transform] duration-200 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 ${
+              open ? 'opacity-100' : 'pointer-events-none -translate-y-1 opacity-0'
+            }`}
+          >
+            <ul className="rounded-3xl border border-white/10 bg-ink-900/95 p-2 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+              {NAV_LINKS.map((link) => {
+                const on = link.href === active;
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={on ? 'true' : undefined}
+                      tabIndex={open ? 0 : -1}
+                      className={`flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[15px] transition-colors ${
+                        on ? 'bg-white/[0.07] text-paper' : 'text-stone-300 hover:bg-white/[0.04] hover:text-paper'
+                      }`}
+                    >
+                      <span className={`h-1.5 w-1.5 rounded-full ${on ? 'bg-rec-500' : 'bg-white/15'}`} />
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
+              <li className="mt-1 border-t border-white/[0.08] pt-2 sm:hidden">
+                <a href={CONTACT_ANCHOR} onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="btn-primary w-full py-3">
+                  Pedir diagnóstico
+                </a>
+              </li>
+            </ul>
+          </div>
         </nav>
+
+        <a href={CONTACT_ANCHOR} className="btn-light pointer-events-auto hidden px-5 py-2.5 sm:inline-flex">
+          Pedir diagnóstico
+          <ArrowUpRight className="h-4 w-4" />
+        </a>
       </div>
     </header>
   );

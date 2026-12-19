@@ -1,5 +1,5 @@
 import Header from '@/components/Header';
-import Hero from '@/components/Hero';
+import Opening from '@/components/Opening';
 import Partners from '@/components/Partners';
 import Formats from '@/components/Formats';
 import Works from '@/components/Works';
@@ -19,7 +19,7 @@ function App() {
       <div className="film-grain" aria-hidden="true" />
       <Header />
       <main>
-        <Hero />
+        <Opening />
         <Partners />
         <Formats />
         <Works />

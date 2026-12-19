@@ -22,7 +22,6 @@ export default function Team() {
         <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <SectionHeading
-              scene="04"
               label="Quem dirige"
               title={
                 <>

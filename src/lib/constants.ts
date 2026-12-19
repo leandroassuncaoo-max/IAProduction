@@ -45,15 +45,6 @@ export const PARTNERS = [
   { name: 'Fina Flor', href: 'https://www.instagram.com/finaflordecore/', logo: [], height: 'h-6', script: true },
 ] as const;
 
-export const SERVICES = [
-  { title: 'Redes sociais' },
-  { title: 'LinkedIn e posicionamento' },
-  { title: 'Treinamentos corporativos' },
-  { title: 'Institucional e campanhas' },
-  { title: 'Avatares e narração com IA' },
-  { title: 'Produção recorrente' },
-] as const;
-
 /** Fim da seção Formatos: o que também sai do mesmo roteiro, cada item leva aonde ele aparece no site. */
 export const ALSO_MADE = [
   { title: 'Institucional e campanhas', where: 'Trabalhos', href: '#trabalhos' },

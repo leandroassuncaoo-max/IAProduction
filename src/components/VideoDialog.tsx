@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ArrowRight } from 'lucide-react';
+import { lockScroll } from '@/lib/scroll';
 
 export type DialogVideo = { src: string; poster: string; title: string; subtitle: string };
 
@@ -27,11 +28,10 @@ export default function VideoDialog({
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    lockScroll(true);
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = overflow;
+      lockScroll(false);
     };
   }, [video, onClose]);
 
